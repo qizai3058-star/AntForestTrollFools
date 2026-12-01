@@ -54,6 +54,16 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSArray<NSString *> *waterFriendIds;
 @property (nonatomic, strong) NSArray<NSString *> *waterScheduledTimes;
 
+// ========== 新增：合种自动浇水、种树礼盒自动收取 ==========
+@property (assign, nonatomic) BOOL enableAutoCoWater;
+@property (nonatomic, strong) NSArray<NSString *> *coWaterIds;
+@property (nonatomic, copy) NSString *coWaterScheduledTime;
+
+@property (assign, nonatomic) BOOL enableCollectTreeGift;
+@property (nonatomic, strong) NSMutableSet<NSString *> *collectedTreeGiftSet;
+@property (atomic) NSTimeInterval lastTreeGiftScanTime;
+// =========================================================
+
 @property (assign, nonatomic) BOOL enableCleanOcean; // 神奇海洋自动清理海域与找拼图
 @property (assign, nonatomic) BOOL enableAutoOceanTasks; // 神奇海洋自动做任务与领拼图
 @property (nonatomic, weak) id oceanBridge; // 神奇海洋 H5 Bridge
@@ -203,6 +213,19 @@ NS_ASSUME_NONNULL_BEGIN
 -(void)handleWaterResponse:(id)args;
 -(NSString *)waterDisplayNameForUser:(NSString *)uid;
 -(NSInteger)waterGrams;
+
+// --- 新增方法声明：合种浇水 + 种树礼盒 ---
+-(void)refreshCoWaterList;
+-(void)startAutoCoWaterWithReason:(NSString *)reason;
+-(void)handleCoWaterResponse:(id)args;
+-(NSInteger)coWaterGrams;
+-(BOOL)canCoWaterNow;
+
+-(void)scanFriendTreeGifts;
+-(void)collectTreeGift:(NSString *)giftId friendUid:(NSString *)uid giftName:(NSString *)name;
+-(BOOL)isTreeGiftCollected:(NSString *)giftId;
+-(void)markTreeGiftCollected:(NSString *)giftId;
+-(void)clearTreeGiftCollectedIfNewDay;
 
 @end
 
